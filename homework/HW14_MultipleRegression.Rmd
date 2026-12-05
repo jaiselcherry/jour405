@@ -1,6 +1,6 @@
 ---
 title: "Multiple Regression Analysis: Maryland Voter Turnout"
-name: "YOUR NAME HERE"
+name: "Jaisel Cherry"
 ---
 
 # Introduction
@@ -26,7 +26,7 @@ head(md_turnout)
 
 Before building our model, let's explore the data to understand the variables and their relationships. Examine the correlation matrix to see how the independent variables relate to each other and to the dependent variable (voter turnout). Which variables seem to be correlated? Are there any that are not correlated at all? Also look at the multiple scatterplots. Which variables seem to have a linear relationship with the dependent variable? Which do not?
 
-ANSWER HERE
+It looks like unemployment and percentage of the white population seem to have the strongest correlations with voter turnout. Income, median age, and education have positive correlations with voter turnout, while unemployment and population have negative correlations. Looking at the scatterplots, unemployment and percentage of the white population show the most clear  relationships with voter turnout. Population and education have weaker linear relationships because the points are more spread out around the trend line.
 
 ```{r}
 # Summary statistics
@@ -87,7 +87,7 @@ The coefficients tell us the estimated effect of each independent variable on th
 
 Examine the output of the model, checking the coefficients, residuals, and overall model fit. How well does this multiple variable model predict turnout? Do any of the variables seem to be insignificant? Is this a useful model, based on what you've seen? Why?
 
-ANSWER HERE
+The model does a pretty good job of predicting voter turnout because it has an R-squared  of 0.8539, meaning it explains around 85% of the variation in voter turnout. Overall, I think this is a useful model because it explains a large amount of the variation in voter turnout. However, removing some of the less importnant variables could make the model simpler and easier to understand.
 
 ```{r}
 # Build initial model with all predictors
@@ -101,19 +101,19 @@ summary(initial_model)
 
 Create three alternative models by adding or removing variables to see if we can improve the model's performance. Turnout will always be the dependent variable, but you should alter the independent variables by removing or adding some. Then compare the models using adjusted R-squared values. Are any of the models significantly better than the others?
 
-ANSWER HERE
+We can see that Model 3 has the highest R-squared of about 0.82, followed by Model 2. Model 4 and the full model have very similar results of around 0.80. Removing population and education slightly improved the model, suggesting that those variables were not important. None of the models appear to perform significantly better than the others because their  R-squareds are very close. However, I would choose Model 3 because it has the highest R-squared and uses fewer variables than the original model.
 
 ```{r}
 # Model 2
-model2 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model2 <- lm(turnout ~ income + pct_bachelors_higher + pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(model2)
 
 # Model 3
-model3 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model3 <- lm(turnout ~ income + pct_unemployed + median_age + pct_white, data = md_turnout)
 summary(model3)
 
 # Model 4
-model4 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model4 <- lm(turnout ~ income + median_age + pct_white, data = md_turnout)
 summary(model4)
 
 # Compare models
@@ -141,4 +141,4 @@ ggplot(model_comparison, aes(x = reorder(Model, Adjusted_R_squared), y = Adjuste
 
 Without using the words "multiple regression model", describe how you could use this analysis to cover an election or voter participation story.
 
-ANSWER HERE
+In a story, I could use this to understand and show what factors are related to voter turnout in Maryland. I could compare counties with high and low voter turnout and look at differences in income, age, unemployment, and demographics. This could help identify factors influencing voting and show what communities to focus on in election coverage.
